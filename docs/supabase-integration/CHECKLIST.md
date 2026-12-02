@@ -1,7 +1,7 @@
 # Checklist de integración Supabase — POWSI
 
 **Fuente:** `docs/ER-CRUD.pdf`
-**Estado:** esquema/RLS desplegados; CRUD de perfiles/notas probado; cambios publicados en GitHub Pages. Falta comprobar el inicio anónimo y el envío del formulario desde el navegador.
+**Estado:** esquema/RLS desplegados; CRUD de perfiles/notas probado; cambios publicados en GitHub Pages. El formulario de citas ahora valida el celular, señala campos pendientes y muestra solicitudes guardadas; falta comprobar el recorrido visual autenticado en el navegador.
 
 ## Etapas
 
@@ -37,8 +37,9 @@ Los estados de esta tabla describen el código y la verificación remota; no con
 | Nota — eliminar | `[x]` Dueño eliminó; veterinario asignado no pudo eliminar. |
 | Solicitud de cita — tabla y RLS | `[x]` Migración `20261124013000_create_appointment_requests.sql` aplicada. Catálogo remoto confirma columnas, RLS, políticas de dueño y grants; `anon` no tiene acceso. |
 | Solicitud de cita — crear/leer con Auth | `[x]` Sesión anónima creada; inserción y lectura PostgREST autenticadas verificadas con dato ficticio; solicitud y cuenta de prueba eliminadas después. |
-| Solicitud de cita — guardar desde el formulario React | `[ ]` Inserción implementada en `AppointmentPage.jsx`; build correcto. Falta enviar el formulario visual desde el navegador y verificarlo en Supabase. |
-| Solicitud de cita — leer/actualizar/cancelar desde UI | `[ ]` La política permite al dueño leer sus solicitudes, pero todavía no hay historial, edición ni cancelación en la interfaz. |
+| Solicitud de cita — guardar desde el formulario React | `[ ]` Inserción implementada en `AppointmentPage.jsx`; ahora exige celular/WhatsApp válido, nombre de paciente nuevo y muestra los campos pendientes antes de habilitar el botón. Build y pruebas unitarias del validador correctos; falta el recorrido visual contra el proyecto remoto. |
+| Solicitud de cita — leer en UI tras recargar | `[ ]` El formulario consulta y lista las últimas 10 solicitudes del dueño al abrirse; no se verificó aún el ciclo visual insertar → recargar → volver a leer. |
+| Solicitud de cita — actualizar/cancelar desde UI | `[ ]` No implementado; la política remota tampoco concede esos permisos. |
 | Historial/vacunas/tratamientos | `[ ]` Datos ilustrativos en `PetDashboardPage.jsx`; no hay entidad ni CRUD en la fuente disponible. |
 
 ## Comprobaciones realizadas
@@ -59,13 +60,16 @@ Los estados de esta tabla describen el código y la verificación remota; no con
 - `supabase db advisors --remote --type security --level warn`: warning en la función `SECURITY DEFINER` `public.rls_auto_enable()`, registrada como event trigger `ensure_rls`; sus permisos no se cambiaron.
 - `npm run build`: correcto con `.env.local`.
 - `npm run test:supabase-key`: 2 pruebas aprobadas.
+- `node --test src/lib/bolivianPhone.test.mjs`: 3 pruebas aprobadas para formato local, internacional, prefijo doméstico, número incompleto y número no móvil.
+- `npm.cmd run build`: correcto con los cambios del formulario, listado de solicitudes y estilos de validación.
+- `git diff --check`: correcto después de los cambios del formulario.
 - `git diff --check`: correcto.
 - GitHub Pages: las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` están configuradas en el repositorio. El primer workflow falló por un typo en el nombre del archivo; se corrigió en `21f0781`, y el workflow terminó correctamente. La URL pública respondió HTTP 200 y contiene el bundle Vite.
 - El código ya no incluye el formulario ni referencias de correo; `/cuenta` apunta directamente al dashboard. Falta comprobar el inicio anónimo desde navegador.
 
 ## Bloqueos y siguiente acción
 
-1. Enviar una solicitud desde el formulario usando la sesión de dueño y verificar que aparece en `appointment_requests`; después recargar la página.
+1. Enviar una solicitud ficticia desde el formulario usando la sesión de dueño; verificar que aparece en `appointment_requests` y en “Mis solicitudes recientes”; recargar `/agendar` y comprobar que vuelve a aparecer. El formulario no debe enviar el número público de la clínica como contacto.
 2. Verificar en navegador que la sesión anónima se crea/restaura tras recargar; la cuenta queda guardada solo en ese navegador.
 3. Las solicitudes no reservan horario ni se muestran al veterinario; ampliar esos permisos requiere una decisión de producto.
 4. Revisar por separado el warning sobre `public.rls_auto_enable()` antes de alterar su ACL.

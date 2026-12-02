@@ -7,6 +7,7 @@
     "dev": "vite",
     "prebuild": "node scripts/validate-supabase-key.mjs",
     "build": "vite build",
+    "test:phone": "node --test src/lib/bolivianPhone.test.mjs",
     "test:supabase-key": "node --test scripts/validate-supabase-key.test.mjs",
     "preview": "vite preview"
   },

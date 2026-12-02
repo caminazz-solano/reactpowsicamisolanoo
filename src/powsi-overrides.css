@@ -24,6 +24,73 @@ main h2.title:focus-visible {
   text-underline-offset: 0.12em;
 }
 
+.field-group {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.field-help,
+.field-error {
+  color: var(--bd);
+  font: 500 0.8rem/1.4 "Be Vietnam Pro", system-ui, sans-serif;
+  text-transform: none;
+}
+
+.field-error {
+  color: #9a2436;
+  font-weight: 700;
+}
+
+.form input[aria-invalid="true"] {
+  border-color: #9a2436;
+}
+
+.pending-fields {
+  margin: 4px 0 12px;
+  text-transform: none;
+}
+
+.form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  filter: grayscale(0.35);
+}
+
+.appointment-history {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px solid #6e1f1b33;
+}
+
+.appointment-history h3 {
+  margin: 0 0 12px;
+  color: var(--bd);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.appointment-history ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appointment-history li {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 2px solid var(--bd);
+  border-radius: 14px;
+  color: var(--bd);
+  overflow-wrap: anywhere;
+}
+
+.appointment-history li small {
+  font: 500 0.78rem/1.4 "Be Vietnam Pro", system-ui, sans-serif;
+}
+
 @media (max-width: 650px) {
   .nav {
     gap: 8px;
