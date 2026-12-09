@@ -34,7 +34,7 @@ function PetProfileCard({ pets, activeIndex, currentPet, setActiveIndex, onAdd, 
     <article className="card pet">
       <div className="petpic">
         <div className="pinterest-image">
-          <img src={currentPet.image || defaultPetImage} alt={`Foto de ${currentPet.name || 'mascota'}`} />
+          <img src={currentPet.image || defaultPetImage} alt={`Foto de ${currentPet.name || 'mascota'}`} width="512" height="512" />
         </div>
       </div>
       <div className="pet-switcher">

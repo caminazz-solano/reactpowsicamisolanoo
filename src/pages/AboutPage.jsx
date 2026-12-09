@@ -22,7 +22,7 @@ export default function AboutPage() {
       <div className="grid about">
         {aboutImages.map((image) => (
           <div className="card aphoto" key={image.alt}>
-            <img src={image.src} alt={image.alt} loading="lazy" />
+            <img src={image.src} alt={image.alt} width="512" height="512" loading="lazy" />
           </div>
         ))}
       </div>

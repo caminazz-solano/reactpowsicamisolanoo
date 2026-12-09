@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import logo from '../assets/powsi.png'
-import footerLogo from '../assets/powsii.png'
+import logo from '../assets/powsi-optimized.png'
+import footerLogo from '../assets/powsii-optimized.png'
 import { openingHours, whatsappUrl } from '../data/powsi.js'
 import { appPath, navigate, shouldHandleAppLink } from '../routes.js'
 
@@ -88,7 +88,7 @@ function SiteHeader() {
     <header className="top">
       <nav className="nav" aria-label="Navegación principal">
         <AppLink className="logo" href="/" aria-label="POWSI, inicio">
-          <img src={logo} alt="POWSI" />
+          <img src={logo} alt="POWSI" width="450" height="165" />
         </AppLink>
         <div className={`links${menuOpen ? ' open' : ''}`} id="site-navigation">
           {links.map(([label, href]) => (
@@ -120,7 +120,7 @@ function SiteFooter() {
     <footer>
       <div className="foot">
         <div>
-          <div className="logo"><img src={footerLogo} alt="POWSI" /></div>
+          <div className="logo"><img src={footerLogo} alt="POWSI" width="450" height="165" /></div>
           <p>Veterinaria editorial, calida y muy facil de contactar.</p>
           <div className="social">
             <a href="https://www.instagram.com/_nazzaret.solano?stkn=YXFwOTVma2JsbnV3&utm_source=qr" aria-label="Instagram">

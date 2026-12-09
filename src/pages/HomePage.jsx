@@ -24,6 +24,8 @@ function Hero() {
         <div className="photo">
           <img
             alt="Perro feliz corriendo"
+            width="512"
+            height="512"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdzRkr6fgSC7xvf16jCU1Ucf8s7XffMTWy9TVA2lvKVq8vWYtxnGVoOWQkk4yIWyN6EaQMwL2xtluSswBdnFg1rIqsdS3PI0XIgtKYcv3NKNRKw0knrc23JFw6Qo8kRCEolKy972haEBdfD9mp4AFU8sgCeBtTpGurs7agXEz5Ncz7_pjGkc6s_gobO4ONvssM6StifmdcNDHHMIyBqo7zEsOI7xOLdmSoKUVX9ZzP10vYhHwRU9vv_Q"
           />
         </div>
@@ -44,7 +46,7 @@ function ServiceCard({ service }) {
   return (
     <article className="card svc">
       <span className="tag">{service.category}</span>
-      <div className="svcimg"><img src={service.image} alt={service.title} loading="lazy" /></div>
+      <div className="svcimg"><img src={service.image} alt={service.title} width="512" height="232" loading="lazy" /></div>
       <div className="body">
         <h3>{service.title}</h3>
         <p>{service.description}</p>
@@ -58,7 +60,7 @@ function PromotionCard({ promotion }) {
   return (
     <article className="card promo">
       <span className="badge">{promotion.badge}</span>
-      <div className="pimg"><img src={promotion.image} alt={promotion.title} loading="lazy" /></div>
+      <div className="pimg"><img src={promotion.image} alt={promotion.title} width="736" height="332" loading="lazy" /></div>
       <div className="body">
         <h3>{promotion.title}</h3>
         <p>{promotion.description}</p>
