@@ -26,6 +26,8 @@ function Hero() {
             alt="Perro feliz corriendo"
             width="512"
             height="512"
+            fetchPriority="high"
+            decoding="async"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdzRkr6fgSC7xvf16jCU1Ucf8s7XffMTWy9TVA2lvKVq8vWYtxnGVoOWQkk4yIWyN6EaQMwL2xtluSswBdnFg1rIqsdS3PI0XIgtKYcv3NKNRKw0knrc23JFw6Qo8kRCEolKy972haEBdfD9mp4AFU8sgCeBtTpGurs7agXEz5Ncz7_pjGkc6s_gobO4ONvssM6StifmdcNDHHMIyBqo7zEsOI7xOLdmSoKUVX9ZzP10vYhHwRU9vv_Q"
           />
         </div>
