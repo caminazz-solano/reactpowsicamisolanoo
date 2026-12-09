@@ -25,8 +25,8 @@
   display: none !important;
 }
 @keyframes pawFloat {
-  from { margin-top: -34px; transform: rotate(-8deg); }
-  to { margin-top: 46px; transform: rotate(8deg); }
+  from { transform: translateY(-34px) rotate(-8deg); }
+  to { transform: translateY(46px) rotate(8deg); }
 }
 html {
   scroll-behavior: smooth;
