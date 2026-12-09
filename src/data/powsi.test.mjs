@@ -5,7 +5,7 @@ import { getAppointmentTimesForDate, openingHours } from './powsi.js'
 test('clinic hours distinguish weekdays from Saturday and Sunday', () => {
   assert.equal(openingHours.weekdays.hours, '9:00 - 19:00')
   assert.equal(openingHours.weekends.hours, '9:00 - 14:00')
-  assert.equal(openingHours.weekends.label, 'Sábados y domingos')
+  assert.equal(openingHours.weekends.label, 'Sáb-Dom')
 })
 
 test('weekdays offer all appointment times through 18:00', () => {

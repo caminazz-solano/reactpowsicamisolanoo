@@ -7,7 +7,7 @@ export const openingHours = {
     appointmentTimes: ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00'],
   },
   weekends: {
-    label: 'Sábados y domingos',
+    label: 'Sáb-Dom',
     hours: '9:00 - 14:00',
     appointmentTimes: ['09:00', '10:30', '12:00'],
   },
