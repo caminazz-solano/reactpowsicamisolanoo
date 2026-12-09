@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import logo from '../assets/powsi.png'
 import footerLogo from '../assets/powsii.png'
-import { whatsappUrl } from '../data/powsi.js'
+import { openingHours, whatsappUrl } from '../data/powsi.js'
 import { appPath, navigate, shouldHandleAppLink } from '../routes.js'
 
 const pawPositions = [
@@ -137,8 +137,8 @@ function SiteFooter() {
         </div>
         <div>
           <h4>Horarios</h4>
-          <p>Lun-Vie 9:00 - 19:00</p>
-          <p>Sab 9:00 - 14:00</p>
+          <p>{openingHours.weekdays.label} {openingHours.weekdays.hours}</p>
+          <p>{openingHours.saturday.label} {openingHours.saturday.hours}</p>
         </div>
         <div>
           <h4>Enlaces</h4>

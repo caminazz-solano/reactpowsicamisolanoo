@@ -1,5 +1,10 @@
 export const whatsappUrl = 'https://wa.me/59171764894'
 
+export const openingHours = {
+  weekdays: { label: 'Lun-Vie', hours: '9:00 - 19:00' },
+  saturday: { label: 'Sáb', hours: '9:00 - 14:00' },
+}
+
 export const services = [
   {
     category: 'Chequeo',

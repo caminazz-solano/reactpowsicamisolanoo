@@ -1,5 +1,5 @@
 import { Button, Icon, Section } from '../components/SiteLayout.jsx'
-import { whatsappUrl } from '../data/powsi.js'
+import { openingHours, whatsappUrl } from '../data/powsi.js'
 
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Plaza+14+de+Septiembre+Cochabamba+Bolivia'
 
@@ -12,7 +12,7 @@ const contactDetails = [
   {
     icon: 'schedule',
     title: 'Horarios',
-    description: 'Lun a Vie 9:00 - 19:00 / Sab 9:00 - 14:00.',
+    description: `${openingHours.weekdays.label} ${openingHours.weekdays.hours} / ${openingHours.saturday.label} ${openingHours.saturday.hours}.`,
   },
   {
     icon: 'location_on',

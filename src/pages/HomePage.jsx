@@ -1,5 +1,5 @@
 import { Button, Icon, Section, SectionHeading } from '../components/SiteLayout.jsx'
-import { promotions, services, whatsappUrl } from '../data/powsi.js'
+import { openingHours, promotions, services, whatsappUrl } from '../data/powsi.js'
 
 function Hero() {
   return (
@@ -27,7 +27,12 @@ function Hero() {
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdzRkr6fgSC7xvf16jCU1Ucf8s7XffMTWy9TVA2lvKVq8vWYtxnGVoOWQkk4yIWyN6EaQMwL2xtluSswBdnFg1rIqsdS3PI0XIgtKYcv3NKNRKw0knrc23JFw6Qo8kRCEolKy972haEBdfD9mp4AFU8sgCeBtTpGurs7agXEz5Ncz7_pjGkc6s_gobO4ONvssM6StifmdcNDHHMIyBqo7zEsOI7xOLdmSoKUVX9ZzP10vYhHwRU9vv_Q"
           />
         </div>
-        <div className="note n1"><strong>Lun-Sab</strong>9:00 a 19:00<br />Visitas y controles</div>
+        <div className="note n1">
+          <strong>Horarios</strong>
+          {openingHours.weekdays.label} {openingHours.weekdays.hours}<br />
+          {openingHours.saturday.label} {openingHours.saturday.hours}<br />
+          Visitas y controles
+        </div>
         <div className="note n2"><strong>Vacunas</strong>Recordatorios antes de cada refuerzo</div>
         <a className="note n3" href={whatsappUrl}><strong>WhatsApp</strong>Dudas rapidas antes de salir de casa</a>
       </div>
