@@ -1,4 +1,12 @@
-﻿:root {
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("./assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+:root {
   --b: #6e1f1b;
   --bd: #500808;
   --c: #f5e8c8;

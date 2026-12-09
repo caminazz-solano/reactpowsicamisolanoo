@@ -1,5 +1,6 @@
 import { Button, Icon, Section, SectionHeading } from '../components/SiteLayout.jsx'
 import { openingHours, promotions, services, whatsappUrl } from '../data/powsi.js'
+import heroHeadingFont from '../assets/fonts/bricolage-grotesque-latin.woff2?url'
 
 function Hero() {
   return (
@@ -78,6 +79,7 @@ function PromotionCard({ promotion }) {
 export default function HomePage() {
   return (
     <>
+      <link rel="preload" href={heroHeadingFont} as="font" type="font/woff2" crossOrigin="anonymous" />
       <Hero />
       <Section id="servicios" className="cream" decorationIndex={1}>
         <SectionHeading
