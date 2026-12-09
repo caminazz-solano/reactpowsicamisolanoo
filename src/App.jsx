@@ -1,12 +1,11 @@
-import { Component, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import SiteLayout, { Button } from './components/SiteLayout.jsx'
-import AboutPage from './pages/AboutPage.jsx'
-import AppointmentPage from './pages/AppointmentPage.jsx'
-import ContactPage from './pages/ContactPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
-import PetDashboardPage from './pages/PetDashboardPage.jsx'
-import { useAuth } from './context/AuthContext.jsx'
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
+const AuthProvider = lazy(() => import('./context/AuthContext.jsx').then(({ AuthProvider: Provider }) => ({ default: Provider })))
+const ProtectedPage = lazy(() => import('./pages/ProtectedPage.jsx'))
 import {
   consumePendingScroll,
   currentAppPath,
@@ -17,8 +16,6 @@ import {
 
 const pages = {
   '/': HomePage,
-  '/mi-mascota': PetDashboardPage,
-  '/agendar': AppointmentPage,
   '/nosotros': AboutPage,
   '/contacto': ContactPage,
 }
@@ -46,42 +43,8 @@ function AccessStatusPage({ title, message, error, loading = false }) {
 function App() {
   const location = useSyncExternalStore(subscribeToLocation, getLocationSnapshot, getLocationSnapshot)
   const path = currentAppPath()
-  const auth = useAuth()
-  const Page = path === '/cuenta'
-    ? PetDashboardPage
-    : pages[path] ?? NotFoundPage
-  let pageStatus = null
-
-  if (path === '/mi-mascota' || path === '/cuenta' || path === '/agendar') {
-    if (!auth.configured) {
-      pageStatus = {
-        title: 'Tu espacio POWSI',
-        message: 'No se pudo conectar con el servicio de perfiles.',
-      }
-    } else if (auth.loading || (auth.user && !auth.account && !auth.error)) {
-      pageStatus = {
-        title: 'Tu espacio POWSI',
-        message: 'Preparando tu espacio...',
-        loading: true,
-      }
-    } else if (!auth.user || auth.error) {
-      pageStatus = {
-        title: 'Tu espacio POWSI',
-        message: 'No se pudo preparar tu espacio. Intenta recargar la página.',
-        error: auth.error,
-      }
-    } else if (path === '/agendar' && !auth.account?.ownerAccount) {
-      pageStatus = {
-        title: 'Agendar cita',
-        message: 'Esta sección está disponible para propietarios.',
-      }
-    } else if (!auth.account?.ownerAccount && !auth.account?.veterinarianAccount) {
-      pageStatus = {
-        title: 'Tu espacio POWSI',
-        message: 'No se pudo preparar el perfil de este espacio.',
-      }
-    }
-  }
+  const requiresAuth = path === '/mi-mascota' || path === '/cuenta' || path === '/agendar'
+  const Page = pages[path] ?? NotFoundPage
   const mainRef = useRef(null)
   const previousPathRef = useRef(path)
   const [routeAnnouncement, setRouteAnnouncement] = useState('')
@@ -120,10 +83,12 @@ function App() {
 
   return (
     <SiteLayout mainRef={mainRef} routeAnnouncement={routeAnnouncement}>
-      <RouteErrorBoundary key={`${path}${window.location.search}`}>
-        {pageStatus
-          ? <AccessStatusPage {...pageStatus} />
-          : <Page key={`${path}${window.location.search}`} />}
+      <RouteErrorBoundary key={requiresAuth ? 'protected-routes' : `${path}${window.location.search}`}>
+        <Suspense fallback={<AccessStatusPage title="Cargando página" message="Un momento, estamos preparando esta sección." loading />}>
+          {requiresAuth
+            ? <AuthProvider><ProtectedPage path={path} /></AuthProvider>
+            : <Page key={`${path}${window.location.search}`} />}
+        </Suspense>
       </RouteErrorBoundary>
     </SiteLayout>
   )
