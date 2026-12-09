@@ -7,12 +7,12 @@ const contactDetails = [
   {
     icon: 'calendar_month',
     title: 'Dias de atencion',
-    description: 'Lunes a sabado. Domingos con guardia por WhatsApp.',
+    description: 'Atención de lunes a domingo.',
   },
   {
     icon: 'schedule',
     title: 'Horarios',
-    description: `${openingHours.weekdays.label} ${openingHours.weekdays.hours} / ${openingHours.saturday.label} ${openingHours.saturday.hours}.`,
+    description: `Lunes a viernes: ${openingHours.weekdays.hours} / sábados y domingos: ${openingHours.weekends.hours}.`,
   },
   {
     icon: 'location_on',

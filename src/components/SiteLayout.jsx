@@ -138,7 +138,7 @@ function SiteFooter() {
         <div>
           <h4>Horarios</h4>
           <p>{openingHours.weekdays.label} {openingHours.weekdays.hours}</p>
-          <p>{openingHours.saturday.label} {openingHours.saturday.hours}</p>
+          <p>{openingHours.weekends.label} {openingHours.weekends.hours}</p>
         </div>
         <div>
           <h4>Enlaces</h4>

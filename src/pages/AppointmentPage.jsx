@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Icon, Section, SectionHeading } from '../components/SiteLayout.jsx'
-import { services, whatsappUrl } from '../data/powsi.js'
+import { getAppointmentTimesForDate, services, whatsappUrl } from '../data/powsi.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { getSupabaseClient } from '../lib/supabase.js'
 import { normalizeBolivianPhone } from '../lib/bolivianPhone.js'
@@ -13,7 +13,6 @@ const appointmentSteps = [
   'Horario disponible',
   'Confirmar cita',
 ]
-const availableTimes = ['09:00', '10:30', '12:00', '16:30']
 const serviceNames = services.map((service) => service.title)
 
 function localDateString(date = new Date()) {
@@ -59,6 +58,7 @@ export default function AppointmentPage() {
   const confirmationRef = useRef(null)
   const isNewPatient = selectedPet === 'new'
   const normalizedPhone = normalizeBolivianPhone(phone)
+  const availableTimes = getAppointmentTimesForDate(date)
 
   const loadAppointments = useCallback(async () => {
     if (!configured || !user?.id) {
@@ -87,6 +87,12 @@ export default function AppointmentPage() {
   useEffect(() => {
     loadAppointments()
   }, [loadAppointments])
+
+  useEffect(() => {
+    if (!availableTimes.includes(selectedTime)) {
+      setSelectedTime(availableTimes[0] ?? '')
+    }
+  }, [availableTimes, selectedTime])
 
   useEffect(() => {
     if (loading) return
@@ -119,6 +125,7 @@ export default function AppointmentPage() {
   if (!phone.trim()) missingFields.push('tu celular o WhatsApp')
   else if (!normalizedPhone) missingFields.push('un número boliviano válido')
   if (!date || date < localDateString()) missingFields.push('una fecha válida')
+  if (!availableTimes.includes(selectedTime)) missingFields.push('un horario disponible para ese día')
   const canSubmit = Boolean(
     user?.id
     && !loading
@@ -127,7 +134,8 @@ export default function AppointmentPage() {
     && (isNewPatient || Boolean(selectedProfile))
     && normalizedPhone
     && date
-    && date >= localDateString(),
+    && date >= localDateString()
+    && availableTimes.includes(selectedTime),
   )
 
   const whatsappLink = useMemo(() => {
@@ -169,6 +177,10 @@ export default function AppointmentPage() {
     }
     if (!date || date < localDateString()) {
       setSaveError('Selecciona una fecha válida para la cita.')
+      return
+    }
+    if (!availableTimes.includes(selectedTime)) {
+      setSaveError('Selecciona un horario disponible para ese día.')
       return
     }
 

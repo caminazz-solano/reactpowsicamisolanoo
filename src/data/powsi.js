@@ -1,8 +1,23 @@
 export const whatsappUrl = 'https://wa.me/59171764894'
 
 export const openingHours = {
-  weekdays: { label: 'Lun-Vie', hours: '9:00 - 19:00' },
-  saturday: { label: 'Sáb', hours: '9:00 - 14:00' },
+  weekdays: {
+    label: 'Lun-Vie',
+    hours: '9:00 - 19:00',
+    appointmentTimes: ['09:00', '10:30', '12:00', '16:30'],
+  },
+  weekends: {
+    label: 'Sáb-Dom',
+    hours: '9:00 - 14:00',
+    appointmentTimes: ['09:00', '10:30', '12:00'],
+  },
+}
+
+export function getAppointmentTimesForDate(date) {
+  const parsedDate = date ? new Date(`${date}T12:00:00`) : null
+  const day = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.getDay() : -1
+  const isWeekend = day === 0 || day === 6
+  return (isWeekend ? openingHours.weekends : openingHours.weekdays).appointmentTimes
 }
 
 export const services = [

@@ -30,7 +30,7 @@ function Hero() {
         <div className="note n1">
           <strong>Horarios</strong>
           {openingHours.weekdays.label} {openingHours.weekdays.hours}<br />
-          {openingHours.saturday.label} {openingHours.saturday.hours}<br />
+          {openingHours.weekends.label} {openingHours.weekends.hours}<br />
           Visitas y controles
         </div>
         <div className="note n2"><strong>Vacunas</strong>Recordatorios antes de cada refuerzo</div>
